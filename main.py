@@ -58,7 +58,7 @@ def solve(L, U, b):
     return xyz
 
 """
-L, U = LU(A)
+L, U = LU(A) 
 b = np.array([[6], [4], [3]])
 X = solve(L, U, b)
 
