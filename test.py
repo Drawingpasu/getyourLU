@@ -9,7 +9,7 @@ A = np.array([
     [-2, -3, -1]
 ])
 
-n_case = 10000
+n_case = 15000
 rd = np.random.default_rng(42)
 B = rd.integers(-20, 21, size=(n_case, 3)) # 상수 값 범위는 -20~20의 정수임. 
 

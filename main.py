@@ -30,8 +30,9 @@ def LU(A):
     return L, U
        
 def solve(L, U, b):
+    b = b.reshape(-1)
     n = len(b) #미지수 개수
-    a = np.array([])
+    a = np.zeros(n)
     
     for i in range(n):
         E = L[i] 
@@ -40,7 +41,7 @@ def solve(L, U, b):
             right += E[j] * a[j]
 
         y = (b[i] - right) / E[i]
-        a = np.append(a, y)
+        a[i] = y
 
     Y = a
 
