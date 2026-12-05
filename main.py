@@ -44,16 +44,16 @@ def solve(L, U, b):
 
     Y = a
 
-    xyz = np.array([])
+    xyz = np.zeros(n)
 
     for i in range(n-1, -1, -1):
         E = U[i]
         right = 0
         for j in range(len(xyz)-1, -1, -1):
-            right += E[i+j+1] * xyz[j]
+            right += E[j] * xyz[j]
 
         w = (Y[i] - right) / E[i]
-        xyz = np.append(w, xyz)
+        xyz[i] = w
 
     return xyz
 
