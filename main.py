@@ -29,7 +29,37 @@ def LU(A):
 
     return L, U
        
+def solve(L, U, b):
+    n = len(b) #미지수 개수
+    a = np.array([])
+    
+    for i in range(n):
+        E = L[i] 
+        right = 0
+        for j in range(len(a)):
+            right += E[j] * a[j]
+
+        y = (b[i] - right) / E[i]
+        a = np.append(a, y)
+
+    Y = a
+
+    xyz = np.array([])
+
+    for i in range(n-1, -1, -1):
+        E = U[i]
+        right = 0
+        for j in range(len(xyz)-1, -1, -1):
+            right += E[j-1] * xyz[j-1]
+
+        w = (Y[i] - right) / E[i]
+        xyz = np.append(w, xyz)
+
+    return xyz
 
 
-print(LU(A)[0])
-print(LU(A)[1])
+L, U = LU(A)
+b = np.array([[6], [4], [3]])
+X = solve(L, U, b)
+
+print(X)
