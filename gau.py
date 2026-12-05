@@ -8,7 +8,7 @@ def gauss_solve(A, b):
     for i in range(n):
         pivot = M[i][i]
         if pivot == 0:
-            raise ValueError("피벗이 0이어서 행 교환이 필요함")
+            raise ValueError("피벗이 0이라서 행교환 필요...")
 
         for j in range(i + 1, n):
             c = M[j][i] / pivot
