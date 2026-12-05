@@ -50,7 +50,7 @@ def solve(L, U, b):
         E = U[i]
         right = 0
         for j in range(len(xyz)-1, -1, -1):
-            right += E[j-1] * xyz[j-1]
+            right += E[i+j-1] * xyz[j]
 
         w = (Y[i] - right) / E[i]
         xyz = np.append(w, xyz)
