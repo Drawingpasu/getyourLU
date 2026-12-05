@@ -6,7 +6,5 @@ A = np.array(
     [-2, -3, -1]]
 )
 
-X = np.linalg.solve(A, np.array([[6], [4], [3]]))
-
 
 print(X)
